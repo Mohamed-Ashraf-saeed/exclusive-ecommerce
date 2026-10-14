@@ -1,0 +1,23 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "todo-tree.general.tags": ["TODO", "FIXME", "BUG", "NOTE"],
+  "todo-tree.autoRefresh": true,
+  "todo-tree.highlights.defaultHighlight": {
+    "type": "text",
+    "icon": "check",
+    "iconColour": "#FF0000",
+    "foreground": "#FFFFFF",
+    "background": "#FF0000",
+    "fontStyle": "bold"
+  },
+  "ReadMe": {
+    "foreground": "#FFFFFF",
+    "background": "#FF0000",
+    "iconColor": "#122B3A",
+    "icon": "eye"
+  }
+}
+// TODO: Add validation
+// FIXME: Optimize this function
+// BUG: Crashes on empty input
+// NOTE: Temporary solution
