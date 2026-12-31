@@ -8,15 +8,13 @@ A responsive e-commerce storefront built with React, TypeScript and Tailwind CSS
 
 ## Screenshots
 
-<!-- Add images to docs/screenshots/ and replace each "Coming soon", e.g. ![Home](docs/screenshots/home.png) -->
+| Home                                    | Products and filters                                                              |
+| --------------------------------------- | --------------------------------------------------------------------------------- |
+| ![Home page](docs/screenshots/home.jpg) | ![Products page with category filters and sorting](docs/screenshots/products.jpg) |
 
-| Home          | Products and filters |
-| ------------- | -------------------- |
-| _Coming soon_ | _Coming soon_        |
-
-| Product details | Cart          | Mobile filters |
-| --------------- | ------------- | -------------- |
-| _Coming soon_   | _Coming soon_ | _Coming soon_  |
+| Product details                                               | Cart                                                     | Mobile filters                                                         |
+| ------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Product details page](docs/screenshots/product-details.jpg) | ![Cart with an active coupon](docs/screenshots/cart.jpg) | ![Filter panel on a small screen](docs/screenshots/mobile-filters.jpg) |
 
 ## Features
 
