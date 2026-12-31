@@ -17,7 +17,3 @@
     "icon": "eye"
   }
 }
-// TODO: Add validation
-// FIXME: Optimize this function
-// BUG: Crashes on empty input
-// NOTE: Temporary solution

@@ -1,6 +1,6 @@
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
@@ -15,5 +15,9 @@ export default defineConfig({
     alias: {
       "@assets": path.resolve(import.meta.dirname, "src/assets"),
     },
+  },
+
+  test: {
+    environment: "jsdom",
   },
 });

@@ -1,3 +1,4 @@
 {
-  "recommendations": ["fanaticpythoner.better-todo-tree"]
+  "recommendations": ["fanaticpythoner.better-todo-tree"],
+  "unwantedRecommendations": ["gruntfuggly.todo-tree"]
 }
