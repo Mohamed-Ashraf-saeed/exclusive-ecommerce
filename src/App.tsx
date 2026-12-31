@@ -1,7 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import WhishList from "./components/wish/WishList";
 
-import CartTester from "./tests/CartTester";
 import Toast from "./components/atoms/Toast";
 import TopBar from "./components/layout/TopBar";
 import Header from "./components/layout/Header";
@@ -63,7 +62,6 @@ function App() {
         />{" "}
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/test" element={<CartTester />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
