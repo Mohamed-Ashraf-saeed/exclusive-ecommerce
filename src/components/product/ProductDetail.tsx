@@ -1,39 +1,48 @@
 import deliveryIcon from "@assets/icon-delivery.png";
 import returnIcon from "@assets/Icon-return.png";
-import { mockProducts } from "../mockData/MockData";
 import { useParams } from "react-router-dom";
-import StarRating from "../components/atoms/StarRating";
-import ImgArea from "../components/product-detail-comp/ImgArea";
-import ProductCard from "../components/ProductCard";
-import NotFound from "./NotFound";
-import Breadcrumbs from "../components/BreadCramp";
-import ProductVarient from "../components/product-detail-comp/ProductVarient";
+import NotFound from "../NotFound";
+import Breadcrumbs from "../atoms/BreadCramp";
+import ImgArea from "./ImgArea";
+import StarRating from "../atoms/StarRating";
+import ProductVarient from "./ProductVarient";
+import ProductCard from "./ProductCard";
+import { getCategories } from "../../services/categoryService";
+import { useProduct } from "../../hooks/useProduct";
+
+const categories = getCategories();
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const product = mockProducts.find((product) => product.id === id);
+  const { product, relatedProducts, isLoading, error } = useProduct(id);
+
   // ======================================================
 
+  if (isLoading)
+    return <div className="main-page py-10">Loading product...</div>;
+  if (error) return <div className="main-page py-10">{error}</div>;
   if (!product) return <NotFound />;
-  const relatedProducts = mockProducts
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+
+  const categoryName =
+    categories.find((c) => c.id === product.categoryId)?.name ?? "Products";
   // ============================================================ jsx element
   return (
     <div className="product_page main-page">
       <Breadcrumbs
         items={[
-          { label: "Account", link: "/Account" },
-          { label: `${product.category}`, link: "/" },
-          { label: `${product.name}` },
+          { label: "Home", link: "/" },
+          { label: categoryName, link: "/products" },
+          { label: product.name },
         ]}
         // ========================================= the product
       />
       <div className="product_area mb-35 flex flex-wrap justify-center gap-x-28 lg:flex-nowrap">
         <ImgArea
+          key={product.id}
           images={product.images.slice(0, 4)}
           productName={product.name}
         />
+
         <div
           className="product_Detail flex flex-col gap-y-4 text-[14px]"
           data-testid="product-details"
@@ -56,7 +65,7 @@ export default function ProductDetail() {
             {product.description}
           </p>
 
-          <ProductVarient product={product} mode="detail" />
+          <ProductVarient key={product.id} product={product} mode="detail" />
 
           <div className="mt-6 flex flex-col rounded border text-sm">
             <button className="delivery-btn hover:bg-primary border-textmuted flex items-center gap-x-4 rounded border-b px-4 py-4 pt-6 hover:opacity-90">

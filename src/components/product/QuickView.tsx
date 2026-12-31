@@ -1,13 +1,13 @@
 import type { Product } from "../../types/GlopalTypes";
 import ProductVarient from "./ProductVarient";
-
+import { createPortal } from "react-dom";
 type QuickViewProps = {
   product: Product;
   onClose: () => void;
 };
 
 export default function QuickView({ product, onClose }: QuickViewProps) {
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-5">
       <div className="relative w-full max-w-4xl rounded-md bg-white p-8">
         <button className="absolute top-4 right-4" onClick={onClose}>
@@ -35,6 +35,7 @@ export default function QuickView({ product, onClose }: QuickViewProps) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

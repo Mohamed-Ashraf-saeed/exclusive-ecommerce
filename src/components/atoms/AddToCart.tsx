@@ -1,10 +1,10 @@
 import iconCartW from "@assets/Cart-w.png";
 
 import { useContext, useState } from "react";
-import { CartContext } from "../../contexts/CartContext";
+import { CartContext } from "../cart/CartContext";
 import type { Product } from "../../types/GlopalTypes";
-import { ToastContext } from "../../contexts/ToastContext";
-import QuickView from "../product-detail-comp/QuickView";
+import { ToastContext } from "../atoms/ToastContext";
+import QuickView from "../product/QuickView";
 
 type AddToCartProps = {
   product: Product;
@@ -21,6 +21,7 @@ export default function AddToCartBtn({ product }: AddToCartProps) {
   return (
     <>
       <button
+        disabled={product.inStock === false}
         className="add-to-cart-btn bg-dark absolute bottom-0 hidden w-full justify-center gap-x-3 py-1.5 text-center text-white group-hover:flex"
         onClick={() => {
           if (hasMultipleVariants) {
@@ -34,10 +35,16 @@ export default function AddToCartBtn({ product }: AddToCartProps) {
             productColor: product.colors?.[0],
             productSize: product.sizes?.[0],
           });
-          showToast("added succussfully to cart");
+          showToast("added successfully to cart");
         }}
       >
-        <img src={iconCartW} alt="iconCart" /> Add To Cart
+        {product.inStock === false ? (
+          <p> not available </p>
+        ) : (
+          <>
+            <img src={iconCartW} alt="iconCart" /> Add To Cart{" "}
+          </>
+        )}
       </button>
       {isQuickViewOpen && (
         <QuickView

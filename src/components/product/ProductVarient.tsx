@@ -1,10 +1,10 @@
 import { useContext, useState } from "react";
 import type { Product } from "../../types/GlopalTypes";
 import Button from "../atoms/Button";
-import { wishContext } from "../../contexts/WishlistContext";
-import { CartContext } from "../../contexts/CartContext";
+import { wishContext } from "../wish/WishlistContext";
+import { CartContext } from "../cart/CartContext";
 import { useNavigate } from "react-router-dom";
-import { ToastContext } from "../../contexts/ToastContext";
+import { ToastContext } from "../atoms/ToastContext";
 
 type ProductVarientProps = {
   product: Product;
@@ -35,24 +35,27 @@ export default function ProductVarient({ product, mode }: ProductVarientProps) {
 
   function handleAddToCart() {
     if (product.colors && product.colors.length > 1 && !selectedColor) {
-      alert("Please select a color");
+      showToast("Please select a color");
       return false;
     }
 
     if (product.sizes && product.sizes.length > 1 && !selectedSize) {
-      alert("Please select a size");
+      showToast("Please select a size");
       return false;
     }
 
-    addToCart({
+    const added = addToCart({
       productId: product.id,
       productQuantity: quantity,
       productColor: selectedColor || undefined,
       productSize: selectedSize || undefined,
     });
 
+    if (!added) {
+      showToast("Please enter a valid quantity");
+      return false;
+    }
     showToast("Successfully added to cart");
-
     return true;
   }
 
@@ -109,13 +112,17 @@ export default function ProductVarient({ product, mode }: ProductVarientProps) {
           onBlur={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
           className="border-textmuted quantity h-11 w-30 border px-2 text-center text-lg font-medium"
         />
+        {product.inStock ? (
+          <Button
+            name="Add to Cart"
+            btnWidth="165px"
+            onClickFunc={handleAddToCart}
+            type="button"
+          />
+        ) : (
+          <p> not available</p>
+        )}
 
-        <Button
-          name="Add to Cart"
-          btnWidth="165px"
-          onClickFunc={handleAddToCart}
-          type="button"
-        />
         <button
           className="add_to_wish rounded border p-2.5 hover:scale-105"
           onClick={handleWishOnClick}
@@ -136,7 +143,7 @@ export default function ProductVarient({ product, mode }: ProductVarientProps) {
             />
           </svg>
         </button>
-        {mode === "detail" && (
+        {mode === "detail" && product.inStock && (
           <Button
             name="Buy now"
             btnWidth="100%"
