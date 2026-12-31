@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 
 
 import type { ReactNode } from "react";
-import { AuthContext } from "../components/Authenthication/AuthContext";
+import { AuthContext } from "../components/authentication/AuthContext";
 
 type ProtectedRouteProps = {
   children: ReactNode;

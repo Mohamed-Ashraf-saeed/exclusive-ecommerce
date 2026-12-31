@@ -4,7 +4,7 @@ import WhishList from "@assets/whishlist.png";
 import CartIcon from "@assets/cart1.png";
 import userIcon from "@assets/user.png";
 import { useContext, useState } from "react";
-import { AuthContext } from "../Authenthication/AuthContext";
+import { AuthContext } from "../authentication/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { CartContext } from "../cart/CartContext";
 import { wishContext } from "../wish/WishlistContext";

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import Button from "../components/atoms/Button";
 import Breadcrumbs from "./atoms/BreadCramp";
-import { AuthContext } from "./Authenthication/AuthContext";
+import { AuthContext } from "./authentication/AuthContext";
 
 type ProfileFormData = {
   firstName: string;

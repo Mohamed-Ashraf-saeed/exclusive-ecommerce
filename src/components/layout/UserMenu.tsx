@@ -5,7 +5,7 @@ import iconMailBag from "@assets/icon-mallbag.png";
 import iconUser from "@assets/user.png";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
-import { AuthContext } from "../Authenthication/AuthContext";
+import { AuthContext } from "../authentication/AuthContext";
 
 export default function UserMenu() {
   const { logout } = useContext(AuthContext);

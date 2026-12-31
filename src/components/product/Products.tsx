@@ -1,16 +1,16 @@
 import { useProducts } from "../../hooks/useProducts";
 import Breadcrumbs from "../atoms/BreadCramp";
-import CategoryFilter from "../filteration/CategoryFilter";
-import FilterSection from "../filteration/FilterSection";
+import CategoryFilter from "../filters/CategoryFilter";
+import FilterSection from "../filters/FilterSection";
 import ProductCard from "./ProductCard";
 import ProductsToolbar from "./ProductsToolbar";
 import { getCategories } from "../../services/categoryService";
 import Pagination from "./Pagination";
-import CheckboxFilter from "../filteration/CheckboxFilter";
-import RatingFilter from "../filteration/RatingFilter";
-import PriceFilter from "../filteration/PriceFilter";
+import CheckboxFilter from "../filters/CheckboxFilter";
+import RatingFilter from "../filters/RatingFilter";
+import PriceFilter from "../filters/PriceFilter";
 import { getProductFilterOptions } from "../../services/productService";
-import ActiveFilters from "../filteration/ActiveFilters";
+import ActiveFilters from "../filters/ActiveFilters";
 import { useState } from "react";
 
 const categories = getCategories();
