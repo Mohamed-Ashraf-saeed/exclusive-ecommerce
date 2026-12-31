@@ -1,9 +1,9 @@
-import { CartContext } from "../../contexts/CartContext";
+import { CartContext } from "./CartContext";
 import Button from "../atoms/Button";
 import { useContext, useState } from "react";
 
 export default function CouponInput() {
-  const { applyCoupon, appliedCoupon, calculateCartSummary, removeCoupon } =
+  const { applyCoupon, appliedCoupon, summary, removeCoupon } =
     useContext(CartContext);
 
   const [couponInputValue, setCouponInputValue] = useState("");
@@ -12,12 +12,14 @@ export default function CouponInput() {
 
   function handleApply() {
     if (!couponInputValue.trim()) return;
+
     const found = applyCoupon(couponInputValue);
+
     setErrorText(found ? null : "Coupon not found or expired");
     setCouponInputValue("");
   }
 
-  const { subTotal } = calculateCartSummary();
+  const subTotal = summary?.subTotal ?? 0;
 
   const wastedDiscount =
     appliedCoupon?.discountType === "fixed" &&
@@ -28,7 +30,9 @@ export default function CouponInput() {
   return (
     <div className="coupon-area flex flex-col gap-y-10 md:w-125">
       <div
-        className={`flex flex-wrap gap-x-4 gap-y-4 md:h-15 ${appliedCoupon ? "hidden" : ""}`}
+        className={`flex flex-wrap gap-x-4 gap-y-4 md:h-15 ${
+          appliedCoupon ? "hidden" : ""
+        }`}
       >
         <input
           value={couponInputValue}
@@ -43,6 +47,7 @@ export default function CouponInput() {
           type="text"
           placeholder="Coupon Code"
         />
+
         <Button
           name="Apply Coupon "
           btnWidth="200px"
@@ -54,6 +59,7 @@ export default function CouponInput() {
       {errorText && (
         <p className="text-primary mb-10 font-semibold">{errorText}</p>
       )}
+
       {wastedDiscount > 0 && (
         <p className="text-primary mb-10 font-semibold">
           You don't use all the coupon discount. The remaining {wastedDiscount}{" "}
@@ -66,20 +72,24 @@ export default function CouponInput() {
           <h3 className="mb-2 flex items-center gap-x-2 text-xl font-extrabold">
             🎉 You are using a coupon!
           </h3>
+
           <p className="text-lg">
             Code:{" "}
-            <span className="font-mono font-bold">{appliedCoupon?.code}</span>
+            <span className="font-mono font-bold">{appliedCoupon.code}</span>
           </p>
+
           <p className="mt-2 text-lg">
             Value:{" "}
             <span className="font-bold">
-              {appliedCoupon?.discountValue}
-              {appliedCoupon?.discountType === "percentage" ? "%" : " EGP"}
+              {appliedCoupon.discountValue}
+              {appliedCoupon.discountType === "percentage" ? "%" : " EGP"}
             </span>
           </p>
+
           <div className="absolute -top-2 -left-2 rounded-full bg-white px-3 py-1 text-sm font-bold text-purple-600 shadow-md">
             Active
           </div>
+
           <button
             className="text-primary absolute top-2 right-2 rounded-full bg-white px-3 py-1 text-sm font-bold"
             onClick={removeCoupon}

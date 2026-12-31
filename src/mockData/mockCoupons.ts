@@ -2,7 +2,7 @@ export type Coupon = {
   code: string;
   discountType: "percentage" | "fixed";
   discountValue: number;
-} | null;
+};
 
 export const mockCoupons: Coupon[] = [
   {

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { CartContext } from "../contexts/CartContext";
+import { CartContext } from "../components/cart/CartContext";
 
 export default function CartTester() {
   const { cartContent, addToCart, removeFromCart, updateQuantity, clearCart } =
