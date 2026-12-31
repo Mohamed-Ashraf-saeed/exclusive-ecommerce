@@ -1,10 +1,5 @@
 type SortType =
-  | "default"
-  | "price-low"
-  | "price-high"
-  | "rating"
-  | "newest"
-  | "best-selling";
+  "default" | "price-low" | "price-high" | "rating" | "newest" | "best-selling";
 
 type ProductsToolbarProps = {
   total: number;
@@ -21,7 +16,6 @@ export default function ProductsToolbar({
 }: ProductsToolbarProps) {
   return (
     <div className="flex items-center justify-between gap-4 border-y border-gray-200 py-4">
-
       {/* Mobile Filters Button */}
       <button
         type="button"
@@ -33,17 +27,15 @@ export default function ProductsToolbar({
       </button>
 
       {/* Results Count */}
-      <p className="text-sm text-textmuted">
-        Showing{" "}
-        <span className="font-medium text-black">{total}</span>{" "}
-        products
+      <p className="text-textmuted text-sm">
+        Showing <span className="font-medium text-black">{total}</span> products
       </p>
 
       {/* Sorting */}
       <div className="flex items-center gap-3">
         <label
           htmlFor="products-sort"
-          className="hidden text-sm text-textmuted sm:block"
+          className="text-textmuted hidden text-sm sm:block"
         >
           Sort by:
         </label>
@@ -51,10 +43,8 @@ export default function ProductsToolbar({
         <select
           id="products-sort"
           value={sortBy}
-          onChange={(event) =>
-            onSortChange(event.target.value as SortType)
-          }
-          className="rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary"
+          onChange={(event) => onSortChange(event.target.value as SortType)}
+          className="focus:border-primary rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none"
         >
           <option value="default">Default</option>
           <option value="price-low">Price: Low to High</option>

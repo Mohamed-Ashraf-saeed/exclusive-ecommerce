@@ -36,7 +36,7 @@ export default function LgScreenFounderSection() {
             <div className="founder-image bg-muted mb-6 flex justify-center pt-10">
               <img src={f.img} alt={f.name} />
             </div>
-            <h4 className="mb-2 text-[24px] font-semibold px-4">{f.name}</h4>
+            <h4 className="mb-2 px-4 text-[24px] font-semibold">{f.name}</h4>
             <p className="text-textmuted mb-4 px-4">{f.position}</p>
             <div className="founder-social flex justify-center gap-x-4">
               <img

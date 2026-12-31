@@ -6,7 +6,11 @@ type RatingFilterProps = {
   onChange: (rating: number | null) => void;
 };
 
-export default function RatingFilter({ options, selected, onChange }: RatingFilterProps) {
+export default function RatingFilter({
+  options,
+  selected,
+  onChange,
+}: RatingFilterProps) {
   return (
     <div className="flex flex-col gap-3 text-sm">
       <label className="flex cursor-pointer items-center gap-2">
@@ -21,7 +25,10 @@ export default function RatingFilter({ options, selected, onChange }: RatingFilt
       </label>
 
       {options.map(({ minRating, count }) => (
-        <label key={minRating} className="flex cursor-pointer items-center justify-between">
+        <label
+          key={minRating}
+          className="flex cursor-pointer items-center justify-between"
+        >
           <span className="flex items-center gap-2">
             <input
               type="radio"

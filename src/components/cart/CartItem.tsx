@@ -31,8 +31,6 @@ export default function CartItem({ item }: CartItemProps) {
 
   const itemTotal = product.price * item.productQuantity;
 
-  
-
   return (
     <div className="cart-item flex flex-col gap-4 border-b px-3 py-5 md:flex-row md:items-center md:justify-between md:gap-6">
       {/* Product information */}

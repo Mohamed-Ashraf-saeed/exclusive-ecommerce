@@ -7,7 +7,7 @@ export default function ImgArea({ images, productName }: ImgAreaProps) {
   const [selectedImage, setSelectedImage] = useState(images[0]);
 
   return (
-    <div className="img_area flex flex-wrap justify-center gap-y-10 lg:flex-nowrap mb-25">
+    <div className="img_area mb-25 flex flex-wrap justify-center gap-y-10 lg:flex-nowrap">
       <div className="big-img bg-muted flex h-100 w-full items-center justify-center p-20 md:h-150 md:w-125 lg:order-2">
         <img
           className="object-fit h-78.5 w-111.5"

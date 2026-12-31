@@ -7,7 +7,7 @@ const mainCategories = getCategories().filter(
 
 export default function SideBar() {
   return (
-    <aside className="hidden h-fit  shrink-0 self-start md:sticky md:top-5 md:block">
+    <aside className="hidden h-fit shrink-0 self-start md:sticky md:top-5 md:block">
       <h2 className="mb-4 text-lg font-semibold">Categories</h2>
 
       <nav aria-label="Product categories">

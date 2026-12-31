@@ -7,8 +7,12 @@ type PriceFilterProps = {
   onApply: (min: number | null, max: number | null) => void;
 };
 
-export default function PriceFilter({ range, minPrice, maxPrice, onApply }: PriceFilterProps) {
-    
+export default function PriceFilter({
+  range,
+  minPrice,
+  maxPrice,
+  onApply,
+}: PriceFilterProps) {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -25,14 +29,31 @@ export default function PriceFilter({ range, minPrice, maxPrice, onApply }: Pric
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <div className="flex gap-2">
-        <input name="min" type="number" aria-label="Minimum price"
-          min={range.min} max={range.max} placeholder={`${range.min}`}
-          defaultValue={minPrice ?? ""} className={inputClass} />
-        <input name="max" type="number" aria-label="Maximum price"
-          min={range.min} max={range.max} placeholder={`${range.max}`}
-          defaultValue={maxPrice ?? ""} className={inputClass} />
+        <input
+          name="min"
+          type="number"
+          aria-label="Minimum price"
+          min={range.min}
+          max={range.max}
+          placeholder={`${range.min}`}
+          defaultValue={minPrice ?? ""}
+          className={inputClass}
+        />
+        <input
+          name="max"
+          type="number"
+          aria-label="Maximum price"
+          min={range.min}
+          max={range.max}
+          placeholder={`${range.max}`}
+          defaultValue={maxPrice ?? ""}
+          className={inputClass}
+        />
       </div>
-      <button type="submit" className="bg-primary rounded py-2 text-sm text-white">
+      <button
+        type="submit"
+        className="bg-primary rounded py-2 text-sm text-white"
+      >
         Apply
       </button>
     </form>

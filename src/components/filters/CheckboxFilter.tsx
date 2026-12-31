@@ -13,7 +13,6 @@ export default function CheckboxFilter({
 }: CheckboxFilterProps) {
   return (
     <div className="flex max-h-60 flex-col gap-3 overflow-y-auto">
-
       {options.map(({ value, count }) => {
         const isSelected = selected.includes(value);
 
@@ -22,8 +21,6 @@ export default function CheckboxFilter({
             key={value}
             className="flex cursor-pointer items-center justify-between text-sm"
           >
-
-
             <span className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -35,16 +32,10 @@ export default function CheckboxFilter({
               {value}
             </span>
 
-
-            
             <span className="text-textmuted">({count})</span>
-
-
           </label>
         );
       })}
-
-
     </div>
   );
 }

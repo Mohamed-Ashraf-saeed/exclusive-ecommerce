@@ -3,7 +3,11 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
 import { authService } from "../../services/authService";
 
-import type { User, SignupData, UpdateProfileData } from "../../types/auth.types";
+import type {
+  User,
+  SignupData,
+  UpdateProfileData,
+} from "../../types/auth.types";
 
 type AuthProviderProps = {
   children: ReactNode;

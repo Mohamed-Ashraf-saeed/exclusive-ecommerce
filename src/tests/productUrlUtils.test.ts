@@ -607,7 +607,12 @@ describe("updateProductsSearchParams", () => {
       sizes: ["M", "L"],
     };
 
-    const result = updateProductsSearchParams(currentParams, filters, "price-low", 2);
+    const result = updateProductsSearchParams(
+      currentParams,
+      filters,
+      "price-low",
+      2,
+    );
 
     expect(result.get("category")).toBe("electronics");
     expect(result.getAll("subcategory")).toEqual(["phones", "laptops"]);
@@ -637,7 +642,12 @@ describe("updateProductsSearchParams", () => {
       brands: ["Nike"],
     };
 
-    const result = updateProductsSearchParams(currentParams, filters, "newest", 1);
+    const result = updateProductsSearchParams(
+      currentParams,
+      filters,
+      "newest",
+      1,
+    );
 
     expect(result.get("category")).toBe("fashion");
     expect(result.getAll("brand")).toEqual(["Nike"]);
@@ -667,7 +677,12 @@ describe("updateProductsSearchParams", () => {
       ...defaultFilters,
     };
 
-    const result = updateProductsSearchParams(currentParams, filters, "default", 1);
+    const result = updateProductsSearchParams(
+      currentParams,
+      filters,
+      "default",
+      1,
+    );
 
     expect(result.has("sort")).toBe(false);
     expect(result.has("page")).toBe(false);
@@ -692,7 +707,12 @@ describe("updateProductsSearchParams", () => {
       sizes: ["M"],
     };
 
-    const result = updateProductsSearchParams(currentParams, filters, "rating", 2);
+    const result = updateProductsSearchParams(
+      currentParams,
+      filters,
+      "rating",
+      2,
+    );
 
     expect([...result.keys()]).toEqual([
       "campaign",

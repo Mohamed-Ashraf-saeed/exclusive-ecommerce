@@ -27,7 +27,13 @@ const Breadcrumbs: React.FC<BreadcrumbProps> = ({ items }) => {
                   {item.label}
                 </Link>
               ) : (
-                <span className={isLast ? "text-dark font-medium" : "text-gray-500 transition-colors hover:text-gray-700"}>
+                <span
+                  className={
+                    isLast
+                      ? "text-dark font-medium"
+                      : "text-gray-500 transition-colors hover:text-gray-700"
+                  }
+                >
                   {item.label}
                 </span>
               )}

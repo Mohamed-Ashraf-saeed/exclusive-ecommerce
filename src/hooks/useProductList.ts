@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { Product } from "../types/GlopalTypes";
 
 export function useProductList(fetcher: () => Promise<Product[]>) {
-    
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 

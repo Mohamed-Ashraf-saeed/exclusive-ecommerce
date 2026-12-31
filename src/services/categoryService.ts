@@ -7,7 +7,7 @@ const categoriesMap = new Map(
 );
 
 // 1. Get all categories
-export  function getCategories(): Category[] {
+export function getCategories(): Category[] {
   return [...mockCategories];
 }
 

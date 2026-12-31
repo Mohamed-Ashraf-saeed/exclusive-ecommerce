@@ -3,8 +3,6 @@ import { getProductById, getRelatedProducts } from "../services/productService";
 import type { Product } from "../types/GlopalTypes";
 
 export function useProduct(id: string | undefined) {
-
-    
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);

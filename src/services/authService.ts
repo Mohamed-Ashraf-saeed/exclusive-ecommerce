@@ -4,7 +4,7 @@ type Account = User & {
   password: string;
 };
 
-const ACCOUNTS_STORAGE_KEY = "exclusive-account";  
+const ACCOUNTS_STORAGE_KEY = "exclusive-account";
 const SESSION_STORAGE_KEY = "exclusive-session";
 
 // Storage Helpers

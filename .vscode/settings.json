@@ -1,5 +1,12 @@
 {
-  "better-todo-tree.general.tags": ["TODO", "FIXME", "BUG", "NOTE", "[ ]", "[x]"],
+  "better-todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "BUG",
+    "NOTE",
+    "[ ]",
+    "[x]"
+  ],
   "better-todo-tree.general.debug": true,
   "better-todo-tree.tree.scanMode": "workspace",
   "better-todo-tree.tree.tagsOnly": true,
