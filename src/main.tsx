@@ -3,11 +3,12 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App.tsx";
-import AuthProvider from "./contexts/AuthContextProvider.tsx";
-import CartContextProvider from "./contexts/CartContextProvider.tsx";
-import WishProvider from "./contexts/WishlistContextProvider.tsx";
-import ToastContextProvider from "./contexts/ToastProvider.tsx";
+
 import ScrollToTop from "./components/atoms/ScrollToTop.tsx";
+import ToastContextProvider from "./components/atoms/ToastProvider.tsx";
+import AuthProvider from "./components/Authenthication/AuthContextProvider.tsx";
+import CartContextProvider from "./components/cart/CartContextProvider.tsx";
+import WishProvider from "./components/wish/WishlistContextProvider.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

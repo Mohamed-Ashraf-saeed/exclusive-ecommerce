@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { mockProducts } from "../../mockData/MockData";
-import ProductCard from "../ProductCard";
+import ProductCard from "../product/ProductCard";
 import Button from "../atoms/Button";
 import Break from "../atoms/Break";
 import SliderArrow from "../atoms/SliderArrow";
+import { getFlashSaleProducts } from "../../services/productService";
+import { useProductList } from "../../hooks/useProductList";
 
 export default function FlashSalesSec() {
   const [timeLeft, setTimeLeft] = useState(0);
   const sliderRef = useRef<HTMLDivElement>(null);
-  // ================================================================
-  useEffect(() => {
-    const endDate = new Date("2026-10-10T22:30:00");
 
+  // ================================================================
+  const { products } = useProductList(getFlashSaleProducts);
+
+  useEffect(() => {
+    const endDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
     const interval = setInterval(() => {
       const remaining = endDate.getTime() - new Date().getTime();
       setTimeLeft(Math.max(0, remaining));
@@ -82,14 +85,17 @@ export default function FlashSalesSec() {
         className="sec-content hide-scrollbar mb-15 flex w-full gap-x-10 overflow-x-auto"
         ref={sliderRef}
       >
-        {mockProducts
-          .filter((p) => p.countdown)
-          .map((p) => (
-            <ProductCard product={p} key={p.id} />
-          ))}
+        {products.map((p) => (
+          <ProductCard product={p} key={p.id} />
+        ))}
       </div>
       <div className="section-footer flex justify-center">
-        <Button name="View All Products" btnWidth="234px" type="button" />
+        <Button
+          name="View All Products"
+          btnWidth="234px"
+          type="button"
+          to="/products"
+        />
       </div>
     </section>
   );

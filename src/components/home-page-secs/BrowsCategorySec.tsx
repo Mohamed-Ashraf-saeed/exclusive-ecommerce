@@ -1,7 +1,8 @@
 import { useRef } from "react";
-import { mockProducts } from "../../mockData/MockData";
 import Break from "../atoms/Break";
 import SliderArrow from "../atoms/SliderArrow";
+import { getCategories } from "../../services/categoryService";
+import { Link } from "react-router-dom";
 
 export default function BrowsCategorySec() {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -13,30 +14,35 @@ export default function BrowsCategorySec() {
     });
   }
 
-  const categories: string[] = Array.from(
-    new Set(mockProducts.map((p) => p.category)),
+  const mainCategories = getCategories().filter(
+    (category) => category.parentId === null,
   );
+
   // =============================================== jsx
   return (
-    <section className="brows-category-Sec home-section">
+    <section className="brows-category-Sec home-section px-5">
       <Break titles="Categories" />
       <div className="sec-header flex justify-between">
         <h2 className="sec-title">Browse By Category</h2>
-        <SliderArrow className="hidden md:flex gap-x-10" slidingFunc={sliding} />
+        <SliderArrow
+          className="hidden gap-x-10 md:flex"
+          slidingFunc={sliding}
+        />
       </div>
 
       <div
-        className="sec-body hide-scrollbar flex flex-wrap justify-center gap-7.5 overflow-x-auto md:flex-nowrap"
+        className="sec-body hide-scrollbar flex flex-wrap justify-center gap-7.5 overflow-x-auto md:flex-nowrap md:justify-start"
         ref={sliderRef}
       >
-        {categories.map((category) => {
+        {mainCategories.map((category) => {
           return (
-            <div
-              key={category}
-              className="border-textmuted hover:bg-primary flex h-37 w-42.5 shrink-0 items-center justify-center border"
+            <Link
+              key={category.id}
+              to={`/products?category=${category.id}`}
+              className="border-textmuted hover:bg-primary flex h-37 w-42.5 shrink-0 items-center justify-center border hover:text-white"
             >
-              {category}
-            </div>
+              {category.name}
+            </Link>
           );
         })}
       </div>
