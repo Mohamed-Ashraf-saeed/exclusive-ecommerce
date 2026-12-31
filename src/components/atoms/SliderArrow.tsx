@@ -9,17 +9,22 @@ export default function SliderArrow({
 }: SliderArrowProps) {
   return (
     <div
-      className={`sec-slider text-primary  px-10 ${className}`}
+      className={`sec-slider text-primary flex items-center gap-3 ${className ?? ""}`}
     >
       <button
-        className="h-10 w-10 rounded-full bg-gray-200 text-lg"
+        type="button"
+        aria-label="Scroll left"
         onClick={() => slidingFunc("left")}
+        className="h-10 w-10 rounded-full bg-gray-200 text-lg transition-colors hover:bg-gray-300"
       >
         &#129092;
       </button>
+
       <button
-        className="h-10 w-10 rounded-full bg-gray-200 text-lg"
+        type="button"
+        aria-label="Scroll right"
         onClick={() => slidingFunc("right")}
+        className="h-10 w-10 rounded-full bg-gray-200 text-lg transition-colors hover:bg-gray-300"
       >
         &#129094;
       </button>

@@ -21,7 +21,7 @@ export default function SearchBar() {
       q: normalizedQuery,
     });
 
-    navigate(`/search?${searchParams.toString()}`);
+    navigate(`/products?${searchParams.toString()}`);
   }
   return (
     <form

@@ -1,5 +1,5 @@
 import Button from "../components/atoms/Button";
-import Breadcrumbs from "../components/BreadCramp";
+import Breadcrumbs from "./atoms/BreadCramp";
 
 export default function NotFound() {
   return (

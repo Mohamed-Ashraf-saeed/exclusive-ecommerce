@@ -37,12 +37,12 @@ button {
 
 @layer components {
   .home-section {
-    @apply flex w-full flex-col gap-y-10 px-5 py-10 xl:pl-35;
+    @apply flex w-full flex-col gap-y-10 px-5 py-10 ;
   }
 }
 @layer components {
   .main-page {
-    @apply px-2 pb-50 xl:px-34;
+    @apply px-2 pb-50 xl:px-10;
   }
 }
 @layer components {

@@ -12,7 +12,7 @@ interface BreadcrumbProps {
 
 const Breadcrumbs: React.FC<BreadcrumbProps> = ({ items }) => {
   return (
-    <nav aria-label="Breadcrumb" className="my-20">
+    <nav aria-label="Breadcrumb" className="my-5">
       <ol className="flex items-center space-x-2">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

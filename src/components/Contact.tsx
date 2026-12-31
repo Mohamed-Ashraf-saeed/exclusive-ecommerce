@@ -1,6 +1,6 @@
 import iconPhone from "@assets/icons-phone.png";
 import iconmail from "@assets/icons-mail.png";
-import Breadcrumbs from "../components/BreadCramp";
+import Breadcrumbs from "./atoms/BreadCramp";
 import Button from "../components/atoms/Button";
 
 export default function Contact() {

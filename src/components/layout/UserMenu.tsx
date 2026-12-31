@@ -5,7 +5,7 @@ import iconMailBag from "@assets/icon-mallbag.png";
 import iconUser from "@assets/user.png";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
-import { AuthContext } from "../../contexts/AuthContext";
+import { AuthContext } from "../Authenthication/AuthContext";
 
 export default function UserMenu() {
   const { logout } = useContext(AuthContext);
@@ -18,10 +18,13 @@ export default function UserMenu() {
         <img src={iconUser} alt={iconUser} className="size-6" />
         Manage My Account
       </Link>
-      <button className="hover:text-primary flex cursor-pointer items-center gap-x-4 transition-colors">
+      <Link
+        to={"/order"}
+        className="hover:text-primary flex cursor-pointer items-center gap-x-4 transition-colors"
+      >
         <img src={iconMailBag} alt={iconMailBag} className="size-6" />
         My Order
-      </button>
+      </Link>
       <button className="hover:text-primary flex cursor-pointer items-center gap-x-4 transition-colors">
         <img src={iconCancel} alt={iconCancel} className="size-6" />
         My Cancellations

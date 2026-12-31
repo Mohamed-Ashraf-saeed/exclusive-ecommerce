@@ -1,14 +1,14 @@
-import HeaderNav from "../components/header-components/HeaderNav";
-import SearchBar from "../components/header-components/SearchBar";
+import HeaderNav from "./HeaderNav";
+import SearchBar from "./SearchBar";
 import WhishList from "@assets/whishlist.png";
 import CartIcon from "@assets/cart1.png";
 import userIcon from "@assets/user.png";
 import { useContext, useState } from "react";
-import { AuthContext } from "../contexts/AuthContext";
+import { AuthContext } from "../Authenthication/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { CartContext } from "../contexts/CartContext";
-import { wishContext } from "../contexts/WishlistContext";
-import UserMenu from "../components/header-components/UserMenu";
+import { CartContext } from "../cart/CartContext";
+import { wishContext } from "../wish/WishlistContext";
+import UserMenu from "./UserMenu";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,7 +32,6 @@ export default function Header() {
       <div className="header_icons_dev flex items-center gap-x-3">
         {/* =============================== wish icon  */}
         <button
-          disabled={wishContent.length === 0}
           onClick={() => navigate("/wishlist")}
           className="header-icon hover:bg-muted relative"
         >
