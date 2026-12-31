@@ -1,19 +1,26 @@
-import { useContext, type ReactNode } from "react";
-import { AuthContext } from "../contexts/AuthContext";
+import { useContext } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+
+
+import type { ReactNode } from "react";
+import { AuthContext } from "../components/Authenthication/AuthContext";
 
 type ProtectedRouteProps = {
   children: ReactNode;
 };
 
-function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { user } = useContext(AuthContext);
+export default function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const { isAuthenticated, isInitializing } = useContext(AuthContext);
+
   const location = useLocation();
 
-  if (!user) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+  if (isInitializing) {
+    return <div>Loading...</div>;
   }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
   return children;
 }
-
-export default ProtectedRoute;
